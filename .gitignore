@@ -1,0 +1,52 @@
+# ============================================================
+#  GitHub 업로드 제외 목록 (.gitignore)
+# ============================================================
+#
+#  excluded: 대용량 / 빌드 산출물 / IDE 설정 / 로컬 환경
+#  포함: 소스코드, 스크립트, SQL, 설정 파일
+#
+# ============================================================
+
+# -- 휴대용 툴체인 (4GB+, 별도 다운로드 필요 — README 참고) --
+tools/
+
+# -- 빌드 산출물 (`mvn package` 로 재생성) --
+final-project-source/target/
+
+# -- 로컬 DB / 로그 --
+local-db/
+oracle-setup-logs/
+*.log
+
+# -- 원본 팀 자료 (대용량 바이너리 / 팀 발표 자료) --
+final-project-extracted/*.war
+final-project-extracted/*.zip
+final-project-extracted/*.pptx
+
+# -- IDE / Eclipse 메타데이터 --
+final-project-source/.settings/
+final-project-source/.classpath
+final-project-source/.project
+final-project-source/.springBeans
+.vscode/
+.idea/
+*.iml
+
+# -- Claude / 작업 로그 --
+.claude/
+
+# -- 산출물 / 임시 파일 --
+shTeamProject-refactored.zip
+*.bak
+*.tmp
+*.mv.db
+
+# -- OS --
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# -- 비밀 (혹시 모를 안전장치) --
+*.local.properties
+secrets.properties
+.env
