@@ -19,6 +19,7 @@ public interface LckCommunityDAO {
 			"    where "
 			+ "category like '%' || #{category} || '%' and " + 
 			"        (title like '%' || #{search} || '%' or " +
+			"		 content like '%' || #{search} || '%' or " +
 			"		 writer like '%' || #{search} || '%')" +
 			"    order by isNotice desc,"
 			+ "	 writeDate desc"+ 
@@ -33,7 +34,8 @@ public interface LckCommunityDAO {
 	
 	// 검색한 결과 게시글 갯수
 	@Select("select count(*) from lckBoard where category like '%' || #{category} || '%' and (title like '%' || #{search} || '%' or "
-			+ "									 content like '%' || #{search} || '%')")
+			+ "									 content like '%' || #{search} || '%' or "
+			+ "									 writer like '%' || #{search} || '%')")
 	int getBoardCountBySearch(PagingComponent dto);
 	
 	// 게시글 상세보기

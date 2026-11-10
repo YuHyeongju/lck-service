@@ -80,6 +80,7 @@ public class CommunityController {
 	public ModelAndView search(PagingComponent dto) {
 		ModelAndView mav = new ModelAndView("/community/list");
 		
+		dto.setCategory("");
 		int boardCount = cs.getBoardCount(dto);
 		
 		PagingComponent paging = PagingComponent.newInstance(1,boardCount,dto.getSearch(),"");
